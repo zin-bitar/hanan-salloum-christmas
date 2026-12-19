@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas, Hanan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;700&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Layout: a single long Christmas card on evergreen — hero, letter, Mom's pantry, the advice machine, Gary lessons, then Psalm 23 framed like a keepsake. Deliberately single-theme. */
+:root {
+  --pine: #0f2a22;
+  --pine-2: #163a2f;
+  --pine-3: #1f4b3d;
+  --snow: #f7f3ea;
+  --almond: #d9b48a;
+  --avocado: #a6c45a;
+  --berry: #c8434a;
+  --gold: #e2bd6a;
+  --muted: #b9c8bd;
+  --ink: #23201b;
+  --display: "Gloock", Georgia, "Times New Roman", serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--pine); }
+body {
+  background: var(--pine);
+  color: var(--snow);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  padding-inline: 16px; margin: 0;
+  overflow-x: hidden;
+}
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+main { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding-block: 48px 64px; display: grid; gap: 96px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; line-height: 1.05; }
+p { margin: 0; }
+.eyebrow { font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.hand { font-family: var(--hand); }
+
+/* Hero */
+.hero { text-align: center; display: grid; gap: 18px; justify-items: center; padding-top: 24px; }
+.hero h1 { font-size: clamp(3rem, 11vw, 7.5rem); letter-spacing: -0.01em; }
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero .sub { font-family: var(--hand); font-size: clamp(1.6rem, 4.5vw, 2.4rem); color: var(--avocado); line-height: 1.1; }
+.ornaments { display: flex; gap: 14px; align-items: center; justify-content: center; }
+.ornaments span { width: 14px; height: 14px; border-radius: 50%; display: block; animation: twinkle 2.4s ease-in-out infinite; }
+.ornaments span:nth-child(1) { background: var(--berry); }
+.ornaments span:nth-child(2) { background: var(--gold); animation-delay: .4s; }
+.ornaments span:nth-child(3) { background: var(--avocado); animation-delay: .8s; }
+.ornaments span:nth-child(4) { background: var(--almond); animation-delay: 1.2s; }
+.ornaments span:nth-child(5) { background: var(--snow); animation-delay: 1.6s; }
+@keyframes twinkle { 50% { transform: scale(.7); opacity: .6; } }
+
+/* Letter */
+.letter {
+  background: var(--snow); color: var(--ink);
+  border-radius: 4px; padding: clamp(28px, 5vw, 56px);
+  max-width: 680px; margin: 0 auto; transform: rotate(-0.6deg);
+  box-shadow: 0 24px 60px -20px rgba(0,0,0,.55);
+  display: grid; gap: 16px;
+}
+.letter .hand { font-size: 2.1rem; line-height: 1; color: var(--berry); }
+.letter p { max-width: 62ch; }
+.letter .sign { font-family: var(--hand); font-size: 1.9rem; color: var(--pine-3); line-height: 1.1; }
+
+/* Section heads */
+.head { display: grid; gap: 10px; max-width: 640px; }
+.head h2 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+.head p { color: var(--muted); }
+
+/* Pantry */
+.pantry { display: grid; gap: 32px; }
+.foods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 760px) { .foods { grid-template-columns: 1fr; } }
+.food {
+  background: var(--pine-2); border: 1px solid var(--pine-3); border-radius: 18px;
+  padding: 24px; display: grid; gap: 12px; align-content: start; min-width: 0;
+}
+.food svg { width: 72px; height: 72px; }
+.food h3 { font-size: 1.9rem; }
+.food .fact { font-size: .95rem; color: var(--muted); }
+.food .says {
+  font-family: var(--hand); font-size: 1.5rem; line-height: 1.15; color: var(--gold);
+  border-top: 1px dashed var(--pine-3); padding-top: 12px;
+}
+.stat { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--snow); }
+
+/* Advice machine */
+.machine {
+  background: var(--almond); color: var(--ink); border-radius: 24px;
+  padding: clamp(24px, 5vw, 48px); display: grid; gap: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
+}
+@media (max-width: 760px) { .machine { grid-template-columns: 1fr; } }
+.machine h2 { font-size: clamp(2rem, 5vw, 3rem); }
+.machine .eyebrow { color: var(--berry); }
+.machine .intro { display: grid; gap: 12px; }
+.machine label { font-weight: 700; font-size: .9rem; }
+.picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.picker button {
+  font: inherit; font-size: .95rem; border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  border-radius: 999px; padding: 8px 14px; cursor: pointer;
+}
+.picker button:hover, .picker button[aria-pressed="true"] { background: var(--ink); color: var(--almond); }
+.picker button:focus-visible, .reveal:focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; }
+.bubble {
+  background: var(--snow); border-radius: 22px 22px 22px 4px; padding: 22px 24px;
+  display: grid; gap: 8px; min-height: 180px; align-content: center;
+  box-shadow: 0 10px 30px -14px rgba(0,0,0,.4);
+}
+.bubble .q { font-size: .95rem; color: #6b5f50; }
+.bubble .a { font-family: var(--hand); font-size: 2rem; line-height: 1.1; color: var(--pine-3); }
+.tally { font-size: .9rem; color: #6b5f50; font-variant-numeric: tabular-nums; }
+.tally b { color: var(--berry); }
+
+/* Gary */
+.gary { display: grid; gap: 32px; }
+.lessons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--pine-3); }
+@media (max-width: 640px) { .lessons { grid-template-columns: 1fr; } }
+.lesson { padding: 22px 20px 22px 0; border-bottom: 1px solid var(--pine-3); display: grid; gap: 6px; min-width: 0; }
+.lesson h3 { font-size: 1.7rem; color: var(--avocado); }
+.lesson p { color: var(--muted); }
+.lesson .mom { font-family: var(--hand); font-size: 1.35rem; color: var(--snow); line-height: 1.2; }
+
+/* Psalm */
+.psalm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+@media (max-width: 760px) { .psalm { grid-template-columns: 1fr; gap: 28px; } }
+.psalm .frame {
+  background: var(--gold); padding: 14px; border-radius: 6px; max-width: 380px; width: 100%;
+  justify-self: center; box-shadow: 0 30px 70px -25px rgba(0,0,0,.7); transform: rotate(1.2deg);
+}
+.psalm .frame img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.psalm .words { display: grid; gap: 16px; }
+.psalm .words h2 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
+.psalm .words p { color: var(--muted); max-width: 52ch; }
+.psalm blockquote { margin: 0; font-family: var(--display); font-size: 1.6rem; line-height: 1.3; color: var(--snow); border-left: 3px solid var(--gold); padding-left: 18px; }
+
+footer { text-align: center; display: grid; gap: 8px; justify-items: center; }
+footer .big { font-family: var(--hand); font-size: clamp(2.4rem, 7vw, 3.6rem); color: var(--gold); line-height: 1; }
+footer p { color: var(--muted); font-size: .9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ornaments span { animation: none; }
+  #snow { display: none; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main>
+  <header class="hero">
+    <div class="ornaments" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="eyebrow">Christmas 2026</p>
+    <h1>Merry Christmas,<br><em>Hanan Salloum</em></h1>
+    <p class="sub">a website, just for you, Mama</p>
+  </header>
+
+  <article class="letter">
+    <p class="hand">Dear Mom,</p>
+    <p>Other people get socks for Christmas. You get your own corner of the internet, because you deserve one.</p>
+    <p>Thank you for everything: the prayers, the pep talks, the motivational videos you send at 6am, and for caring so much about my health that you have mentioned avocados to me roughly four thousand times this year.</p>
+    <p>I heard you. I built you a website about it.</p>
+    <p class="sign">Love you always,<br>your favorite child</p>
+  </article>
+
+  <section class="pantry" aria-labelledby="pantry-h">
+    <div class="head">
+      <p class="eyebrow">The Hanan Salloum Health Plan</p>
+      <h2 id="pantry-h">Three foods. Zero excuses.</h2>
+      <p>The complete medical philosophy of my mother, summarized below for the public good.</p>
+    </div>
+    <div class="foods">
+      <div class="food">
+        <svg viewBox="0 0 72 72" aria-hidden="true">
+          <ellipse cx="36" cy="38" rx="18" ry="28" transform="rotate(25 36 38)" fill="#b07a4a"/>
+          <path d="M28 18 Q36 38 46 60" stroke="#8a5a32" stroke-width="2" fill="none"/>
+          <path d="M24 30 Q30 34 34 32 M30 46 Q36 48 40 44" stroke="#8a5a32" stroke-width="1.5" fill="none"/>
+        </svg>
+        <h3>Almonds</h3>
+        <p class="fact">A handful (about 23 almonds) has roughly <span class="stat">6 g</span> of protein, plus fiber and vitamin E.</p>
+        <p class="says">"Just put some in your pocket. For emergencies."</p>
+      </div>
+      <div class="food">
+        <svg viewBox="0 0 72 72" aria-hidden="true">
+          <path d="M16 26 L56 26 L51 62 Q50 66 46 66 L26 66 Q22 66 21 62 Z" fill="#f7f3ea"/>
+          <rect x="13" y="20" width="46" height="8" rx="3" fill="#e2bd6a"/>
+          <path d="M20 40 L52 40" stroke="#c8434a" stroke-width="4"/>
+          <circle cx="36" cy="52" r="5" fill="#c8434a"/>
+        </svg>
+        <h3>Yogurt</h3>
+        <p class="fact">Plain Greek yogurt packs about <span class="stat">15–20 g</span> of protein per cup, plus live cultures for your gut.</p>
+        <p class="says">"Your stomach hurts? Yogurt. Your heart hurts? Also yogurt."</p>
+      </div>
+      <div class="food">
+        <svg viewBox="0 0 72 72" aria-hidden="true">
+          <path d="M36 6 C50 6 58 30 58 44 C58 58 48 66 36 66 C24 66 14 58 14 44 C14 30 22 6 36 6 Z" fill="#3f6b2a"/>
+          <path d="M36 12 C47 12 53 32 53 44 C53 55 45 61 36 61 C27 61 19 55 19 44 C19 32 25 12 36 12 Z" fill="#c9dc7a"/>
+          <circle cx="36" cy="44" r="10" fill="#7a4a26"/>
+        </svg>
+        <h3>Avocados</h3>
+        <p class="fact">One avocado has around <span class="stat">10 g</span> of fiber and more potassium than a banana. Mom will want you to know this.</p>
+        <p class="says">"Half an avocado a day keeps the doctor away. I'm the doctor."</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="machine" aria-labelledby="machine-h">
+    <div class="intro">
+      <p class="eyebrow">Interactive feature</p>
+      <h2 id="machine-h">Ask Mom for advice</h2>
+      <p>Powered by decades of experience. Pick any problem and receive a professional diagnosis.</p>
+      <label id="problem-label">What's wrong?</label>
+      <div class="picker" role="group" aria-labelledby="problem-label" id="picker"></div>
+    </div>
+    <div>
+      <div class="bubble" aria-live="polite">
+        <p class="q" id="bubble-q">Pick a problem to get started.</p>
+        <p class="a" id="bubble-a">"Did you eat today?"</p>
+      </div>
+      <p class="tally" style="margin-top:12px">Times Mom recommended almonds, yogurt or avocados: <b id="count">4,127</b></p>
+    </div>
+  </section>
+
+  <section class="gary" aria-labelledby="gary-h">
+    <div class="head">
+      <p class="eyebrow">Mom &amp; Gary Vee</p>
+      <h2 id="gary-h">Things Gary Vee and Mom agree on</h2>
+      <p>Mom watches Gary Vee. Gary Vee should probably watch Mom. Here is where their philosophies overlap.</p>
+    </div>
+    <div class="lessons">
+      <div class="lesson">
+        <h3>Gratitude</h3>
+        <p>Gary says gratitude is the foundation for everything.</p>
+        <p class="mom">Mom: "Say thank you to God, and eat your avocado."</p>
+      </div>
+      <div class="lesson">
+        <h3>Patience</h3>
+        <p>Play the long game. Success takes years, not weeks.</p>
+        <p class="mom">Mom: "Health is a long game too. Start with almonds."</p>
+      </div>
+      <div class="lesson">
+        <h3>Self-awareness</h3>
+        <p>Know your strengths and own your weaknesses.</p>
+        <p class="mom">Mom: "Your weakness is you don't eat breakfast."</p>
+      </div>
+      <div class="lesson">
+        <h3>Kindness</h3>
+        <p>Kindness is a strength, and it always comes back around.</p>
+        <p class="mom">Mom has been doing this for free her whole life. No podcast needed.</p>
+      </div>
+      <div class="lesson">
+        <h3>Hustle</h3>
+        <p>Work hard on what you love, every day.</p>
+        <p class="mom">Mom runs a household, a family group chat, and a nutrition program at the same time.</p>
+      </div>
+      <div class="lesson">
+        <h3>Legacy</h3>
+        <p>What matters is the impact you leave on people.</p>
+        <p class="mom">Mom's legacy is us. (And a fridge full of yogurt.)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="psalm" aria-labelledby="psalm-h">
+    <div class="frame">
+      <img src="psalm23.jpg" alt="Psalm 23 printed on a cream card bordered by watercolor flowers" width="828" height="1738">
+    </div>
+    <div class="words">
+      <p class="eyebrow">The words she lives by</p>
+      <h2 id="psalm-h">Psalm 23</h2>
+      <blockquote>"The Lord is my shepherd; I shall not want."</blockquote>
+      <p>Mom, you have always been our still waters and our green pastures. Your faith carries this whole family, and your table has always been full, for us and for anyone who walks through the door.</p>
+      <p>My cup overflows because of you.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="big">Merry Christmas, Mom</p>
+    <p>Made with love for Hanan Salloum, December 2026. Now go eat an avocado. (I know. I know.)</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const problems = [
+    ["I have a headache", "Drink water. Then eat almonds. Then call me."],
+    ["I'm tired", "Tired? Avocado toast. Not the café one, I'll make it."],
+    ["I stubbed my toe", "Yogurt. Trust me."],
+    ["I'm stressed about work", "Watch Gary Vee, then eat a handful of almonds. 23 exactly."],
+    ["I broke up with someone", "Their loss. Here's a yogurt."],
+    ["My car won't start", "Did you have an avocado this morning? I'm just asking."],
+    ["I'm fine actually", "You look thin. Almonds."],
+    ["I want pizza", "Put avocado on it. Then it's a salad."]
+  ];
+  const picker = document.getElementById('picker');
+  const q = document.getElementById('bubble-q');
+  const a = document.getElementById('bubble-a');
+  const count = document.getElementById('count');
+  let n = 4127;
+  problems.forEach(([prob, ans], i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'problem-' + i;
+    b.textContent = prob;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => {
+      picker.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      q.textContent = 'You: "' + prob + '"';
+      a.textContent = '"' + ans + '"';
+      n += 1;
+      count.textContent = n.toLocaleString('en-US');
+    });
+    picker.appendChild(b);
+  });
+
+  // Gentle snowfall
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.getElementById('snow');
+  const ctx = c.getContext('2d');
+  let w, h, flakes;
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    c.width = w * dpr; c.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    flakes = Array.from({ length: Math.round(w / 14) }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: Math.random() * 2.2 + 0.6, s: Math.random() * 0.5 + 0.25, d: Math.random() * Math.PI * 2
+    }));
+  };
+  resize();
+  addEventListener('resize', resize);
+  const tick = () => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(247,243,234,0.7)';
+    for (const f of flakes) {
+      f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.3;
+      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+})();
+</script>
+</body>
+</html>
